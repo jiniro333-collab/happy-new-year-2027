@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎁 आपके लिए एक खास सरप्राइज — Happy New Year 2027</title>
+  <meta name="description" content="टैप करके खोलें — नए साल 2027 का एक खास सरप्राइज ग्रीटिंग कार्ड ✨" />
+  <meta property="og:title" content="🎁 आपके लिए एक खास सरप्राइज!" />
+  <meta property="og:description" content="टैप करके खोलें — नए साल 2027 का जादुई तोहफा ✨" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#070b1d" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
+      background: #070b1d;
+      color: #f8fafc;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Themes */
+    .stage-gold {
+      --bg-a: #070b1d;
+      --bg-b: #161b40;
+      --bg-c: #2b1846;
+      --accent-1: #ffd166;
+      --accent-2: #ff9f1c;
+      --accent-3: #ffe8a3;
+      --glow: rgba(255, 209, 102, 0.48);
+      --card-bg: rgba(15, 21, 52, 0.8);
+      --card-border: rgba(255, 209, 102, 0.46);
+      --box-body-a: #b81d3d;
+      --box-body-b: #780d25;
+      --box-ribbon-a: #ffe694;
+      --box-ribbon-b: #d99b1e;
+    }
+    .stage-rose {
+      --bg-a: #1a0918;
+      --bg-b: #3b1332;
+      --bg-c: #521a3c;
+      --accent-1: #ffb3c6;
+      --accent-2: #ff758f;
+      --accent-3: #ffe5ec;
+      --glow: rgba(255, 143, 171, 0.45);
+      --card-bg: rgba(45, 14, 38, 0.82);
+      --card-border: rgba(255, 179, 198, 0.48);
+      --box-body-a: #d81b60;
+      --box-body-b: #880e4f;
+      --box-ribbon-a: #fff0f3;
+      --box-ribbon-b: #f4a261;
+    }
+    .stage-emerald {
+      --bg-a: #05161a;
+      --bg-b: #0b3236;
+      --bg-c: #132c45;
+      --accent-1: #72efdd;
+      --accent-2: #ffd166;
+      --accent-3: #d8f3dc;
+      --glow: rgba(114, 239, 221, 0.42);
+      --card-bg: rgba(8, 36, 40, 0.82);
+      --card-border: rgba(114, 239, 221, 0.44);
+      --box-body-a: #0f766e;
+      --box-body-b: #064e3b;
+      --box-ribbon-a: #ffe694;
+      --box-ribbon-b: #eab308;
+    }
+
+    #stage {
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4.75rem 1rem 2.75rem;
+      background:
+        radial-gradient(circle at 20% 15%, var(--bg-c) 0%, transparent 52%),
+        radial-gradient(circle at 80% 85%, rgba(255, 190, 92, 0.14) 0%, transparent 45%),
+        linear-gradient(155deg, var(--bg-a) 0%, var(--bg-b) 55%, var(--bg-a) 100%);
+      overflow: hidden;
+      transition: background 0.6s ease;
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .bokeh {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(48px);
+      opacity: 0.24;
+      pointer-events: none;
+      z-index: 1;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .bokeh-1 { width: 18rem; height: 18rem; top: -3rem; left: -4rem; background: var(--accent-2); }
+    .bokeh-2 { width: 20rem; height: 20rem; bottom: -5rem; right: -3.5rem; background: var(--accent-1); animation-delay: -5s; }
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -22px) scale(1.12); }
+    }
+
+    /* Top controls */
+    .top-bar {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+    .top-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      pointer-events: auto;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .glass-btn {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 9999px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .glass-btn:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-1px); }
+    .glass-btn:active { transform: translateY(0) scale(0.97); }
+
+    .cta-btn {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #1a1004;
+      font-weight: 700;
+      border-radius: 9999px;
+      box-shadow: 0 10px 30px var(--glow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .cta-btn:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.06); }
+    .cta-btn:active { transform: translateY(0) scale(0.98); }
+
+    .hide-xs { display: none; }
+    @media (min-width: 640px) { .hide-xs { display: inline; } }
+
+    /* Phase 1: Gift Scene */
+    .gift-scene {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 28rem;
+      width: 100%;
+      padding: 0 1rem;
+      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gift-scene.hidden-scene {
+      opacity: 0;
+      transform: scale(0.84) translateY(20px);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.32rem 0.9rem;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--accent-3);
+    }
+
+    .intro-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.3;
+      margin: 0 0 0.55rem;
+      letter-spacing: -0.01em;
+    }
+    @media (min-width: 640px) { .intro-title { font-size: 2rem; } }
+
+    .intro-sub {
+      font-size: 0.92rem;
+      color: rgba(226, 232, 240, 0.88);
+      margin: 0 0 2rem;
+      line-height: 1.5;
+    }
+
+    .gift-wrap {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      animation: floatBox 3.2s ease-in-out infinite;
+    }
+    .gift-wrap:hover { animation: wiggleBox 0.7s ease-in-out infinite; }
+    @keyframes floatBox {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes wiggleBox {
+      0%, 100% { transform: rotate(0deg) scale(1.04); }
+      25% { transform: rotate(-4deg) scale(1.05); }
+      75% { transform: rotate(4deg) scale(1.05); }
+    }
+
+    .gift-halo {
+      position: absolute;
+      inset: -26px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, var(--glow) 0%, transparent 68%);
+      animation: pulseHalo 2.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes pulseHalo {
+      0%, 100% { transform: scale(0.92); opacity: 0.7; }
+      50% { transform: scale(1.16); opacity: 1; }
+    }
+
+    .gift-base {
+      position: relative;
+      width: 156px;
+      height: 112px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, var(--box-body-a), var(--box-body-b));
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+      z-index: 2;
+    }
+    .gift-base::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 26px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--box-ribbon-b), var(--box-ribbon-a), var(--box-ribbon-b));
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+    }
+    .gift-base::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 46%;
+      height: 16px;
+      background: linear-gradient(180deg, var(--box-ribbon-b), var(--box-ribbon-a), var(--box-ribbon-b));
+      opacity: 0.92;
+    }
+
+    .gift-lid {
+      position: absolute;
+      bottom: 98px;
+      width: 174px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, var(--box-body-a), var(--box-body-b));
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+      z-index: 4;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+    .gift-lid::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 28px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--box-ribbon-b), var(--box-ribbon-a), var(--box-ribbon-b));
+    }
+
+    .gift-bow {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 84px;
+      height: 36px;
+      z-index: 5;
+    }
+    .bow-loop {
+      position: absolute;
+      bottom: 0;
+      width: 42px;
+      height: 30px;
+      border: 8px solid var(--box-ribbon-a);
+      border-radius: 50% 50% 0 50%;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+    .bow-loop.left { left: 4px; transform: rotate(22deg); }
+    .bow-loop.right { right: 4px; border-radius: 50% 50% 50% 0; transform: rotate(-22deg); }
+    .bow-knot {
+      position: absolute;
+      bottom: -3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 20px;
+      border-radius: 9999px;
+      background: linear-gradient(145deg, var(--box-ribbon-a), var(--box-ribbon-b));
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .gift-wrap.opening { animation: none !important; }
+    .gift-wrap.opening .gift-lid {
+      transform: translate(38px, -145px) rotate(28deg) scale(1.08);
+      opacity: 0;
+    }
+    .gift-wrap.opening .gift-base {
+      transform: scale(1.06);
+      filter: brightness(1.2);
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .gift-shadow {
+      width: 150px;
+      height: 18px;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.45);
+      filter: blur(8px);
+      margin-top: 6px;
+    }
+
+    .gift-tag {
+      position: absolute;
+      right: -2px;
+      bottom: 48px;
+      z-index: 6;
+      background: linear-gradient(135deg, #fffdf5, #fde68a);
+      color: #451a03;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      transform: rotate(10deg);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(217, 119, 6, 0.4);
+    }
+
+    .open-btn {
+      margin-top: 2rem;
+      padding: 0.9rem 1.9rem;
+      font-size: 1rem;
+    }
+
+    .hint-text {
+      font-size: 0.78rem;
+      color: rgba(203, 213, 225, 0.78);
+      margin: 1rem 0 0;
+      text-align: center;
+    }
+
+    /* Phase 2: Revealed Card */
+    .card-scene {
+      position: absolute;
+      z-index: 10;
+      width: 100%;
+      max-width: 35rem;
+      opacity: 0;
+      transform: scale(0.86) translateY(36px);
+      pointer-events: none;
+      transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-scene.visible {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+      position: relative;
+    }
+
+    .surprise-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 28px;
+      padding: 2.25rem 1.5rem;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.58), 0 0 50px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      text-align: center;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) { .surprise-card { padding: 2.75rem 2.4rem; } }
+
+    .card-shimmer {
+      position: absolute;
+      inset: -60%;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(255, 255, 255, 0.08) 40deg, transparent 90deg);
+      animation: rotateShine 14s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes rotateShine { to { transform: rotate(360deg); } }
+
+    .card-inner { position: relative; z-index: 2; }
+
+    .to-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--card-border);
+      color: var(--accent-3);
+    }
+
+    .happy-heading {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0;
+      color: #f1f5f9;
+    }
+    @media (min-width: 640px) { .happy-heading { font-size: 1.55rem; } }
+
+    .year-gradient {
+      background: linear-gradient(120deg, var(--accent-3), var(--accent-1), var(--accent-2), var(--accent-1));
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerText 4s linear infinite;
+      filter: drop-shadow(0 6px 22px var(--glow));
+    }
+    @keyframes shimmerText { to { background-position: 220% center; } }
+
+    .big-year {
+      font-size: 4rem;
+      font-weight: 900;
+      line-height: 1.05;
+      margin: 0.1rem 0;
+      letter-spacing: -0.02em;
+    }
+    @media (min-width: 640px) { .big-year { font-size: 4.9rem; } }
+
+    .en-sub {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-weight: 700;
+      color: var(--accent-3);
+      opacity: 0.92;
+      margin-bottom: 1.25rem;
+    }
+
+    .divider {
+      height: 1px;
+      width: 6rem;
+      margin: 0 auto 1.25rem;
+      background: linear-gradient(90deg, transparent, var(--accent-1), transparent);
+    }
+
+    .card-message {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: rgba(241, 245, 249, 0.95);
+      max-width: 28rem;
+      margin: 0 auto;
+      white-space: pre-line;
+    }
+    @media (min-width: 640px) { .card-message { font-size: 1.04rem; } }
+
+    .wish-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px dashed var(--card-border);
+      border-radius: 16px;
+      padding: 0.78rem 1rem;
+      margin-top: 1.25rem;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #fef3c7;
+    }
+    .hidden { display: none !important; }
+
+    .signature {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .from-prefix {
+      font-size: 0.78rem;
+      color: rgba(203, 213, 225, 0.82);
+      margin: 0 0 0.15rem;
+    }
+    .card-from {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--accent-1);
+      margin: 0;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+    .card-actions .cta-btn,
+    .card-actions .glass-btn {
+      padding: 0.65rem 1.05rem;
+      font-size: 0.84rem;
+    }
+
+    .corner-sparkle {
+      position: absolute;
+      font-size: 18px;
+      animation: twinkle 2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .sp-tl { top: 1rem; left: 1.15rem; }
+    .sp-tr { top: 1rem; right: 1.15rem; animation-delay: 0.6s; }
+    .sp-bl { bottom: 1rem; left: 1.35rem; animation-delay: 1.1s; }
+    .sp-br { bottom: 1rem; right: 1.35rem; animation-delay: 0.3s; }
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.65; }
+      50% { transform: scale(1.25) rotate(16deg); opacity: 1; }
+    }
+
+    /* Customize Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    .modal-panel {
+      width: 100%;
+      max-width: 26rem;
+      border-radius: 22px;
+      padding: 1.4rem;
+      background: #10172a;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .modal-head h3 { margin: 0 0 0.2rem; font-size: 1.05rem; font-weight: 700; }
+    .modal-head p { margin: 0; font-size: 0.76rem; color: #94a3b8; }
+    .close-btn {
+      width: 2rem; height: 2rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .close-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .field { margin-bottom: 0.85rem; }
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      resize: none;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: #94a3b8; }
+    .field input:focus, .field textarea:focus { border-color: #fbbf24; }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+    .theme-opt {
+      padding: 0.55rem 0.4rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .modal-actions { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.9rem; }
+    .modal-actions .cta-btn { width: 100%; padding: 0.7rem 1rem; border-radius: 12px; font-size: 0.9rem; }
+    .modal-sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .modal-sub-grid .glass-btn { justify-content: center; border-radius: 12px; padding: 0.6rem; }
+    .status-note {
+      font-size: 0.76rem;
+      text-align: center;
+      color: #6ee7b7;
+      min-height: 1.1rem;
+      margin: 0.2rem 0 0;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage" class="stage-gold">
+    <div class="bokeh bokeh-1"></div>
+    <div class="bokeh bokeh-2"></div>
+    <canvas id="fxCanvas"></canvas>
+
+    <!-- Top Controls -->
+    <div class="top-bar">
+      <div class="top-group">
+        <button id="langToggle" class="glass-btn" title="Switch language">
+          <span>🌐</span><span id="langLabel">English</span>
+        </button>
+        <button id="soundToggle" class="glass-btn" title="Sound on/off">
+          <span id="soundIcon">🔊</span>
+          <span class="hide-xs" id="soundLabel">Sound On</span>
+        </button>
+      </div>
+      <div class="top-group">
+        <button id="openCustomBtn" class="glass-btn">
+          <span>✨</span><span id="customBtnText">नाम व लिंक बदलें</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PHASE 1: GIFT BOX SURPRISE -->
+    <section id="giftScene" class="gift-scene">
+      <div class="badge">
+        <span>🎆</span>
+        <span id="badgeText">खास तोहफा • Special Gift for You</span>
+      </div>
+
+      <h1 id="introTitle" class="intro-title">
+        <span class="year-gradient">मेरे खास दोस्त</span> के लिए<br />एक छोटा सा सरप्राइज!
+      </h1>
+      <p id="introSub" class="intro-sub">
+        नए साल 2027 का जादू देखने के लिए नीचे दिए गिफ्ट पर टैप करें 🎁
+      </p>
+
+      <div id="giftBox" class="gift-wrap" role="button" tabindex="0" aria-label="Open New Year Gift">
+        <div class="gift-halo"></div>
+        <div class="gift-lid">
+          <div class="gift-bow">
+            <div class="bow-loop left"></div>
+            <div class="bow-loop right"></div>
+            <div class="bow-knot"></div>
+          </div>
+        </div>
+        <div class="gift-base"></div>
+        <div class="gift-tag">2027 ✨</div>
+      </div>
+      <div class="gift-shadow"></div>
+
+      <button id="openBtn" class="cta-btn open-btn">
+        <span>🎁</span>
+        <span id="openBtnText">सरप्राइज खोलें</span>
+      </button>
+
+      <p id="tapHint" class="hint-text">कहीं भी टैप करें तो आतिशबाज़ी चलेगी ✨</p>
+    </section>
+
+    <!-- PHASE 2: REVEALED GREETING CARD -->
+    <section id="cardScene" class="card-scene">
+      <div class="surprise-card">
+        <div class="card-shimmer"></div>
+        <span class="corner-sparkle sp-tl">✨</span>
+        <span class="corner-sparkle sp-tr">🌟</span>
+        <span class="corner-sparkle sp-bl">🎉</span>
+        <span class="corner-sparkle sp-br">💫</span>
+
+        <div class="card-inner">
+          <div class="to-pill"><span id="toPill">प्रिय दोस्त के लिए ✨</span></div>
+
+          <h2 id="happyHeading" class="happy-heading">नव वर्ष की हार्दिक शुभकामनाएँ!</h2>
+          <div class="year-gradient big-year">2027</div>
+          <div class="en-sub">Happy New Year</div>
+          <div class="divider"></div>
+
+          <p id="cardMessage" class="card-message">नया साल 2027 आपकी ज़िंदगी में ढेर सारी खुशियाँ, अच्छी सेहत, नई कामयाबी और अनगिनत मुस्कुराहटें लेकर आए। हर नया दिन आपके लिए एक खूबसूरत शुरुआत बने!</p>
+
+          <div id="wishBox" class="wish-box hidden"></div>
+
+          <div class="signature">
+            <p id="fromPrefix" class="from-prefix">दिल से दुआओं के साथ,</p>
+            <p id="cardFrom" class="card-from">आपका अपना</p>
+          </div>
+
+          <div class="card-actions">
+            <button id="boomBtn" class="cta-btn"><span>🎆</span><span id="boomBtnText">आतिशबाज़ी चलाएँ</span></button>
+            <button id="wishBtn" class="glass-btn"><span>💌</span><span id="wishBtnText">एक और दुआ</span></button>
+            <button id="replayBtn" class="glass-btn"><span>🎁</span><span id="replayBtnText">दोबारा खोलें</span></button>
+          </div>
+        </div>
+      </div>
+
+      <p id="skyHint" class="hint-text">आसमान में कहीं भी क्लिक करें — नई आतिशबाज़ी फूटेगी ✨</p>
+    </section>
+
+    <!-- CUSTOMIZE & SHARE MODAL -->
+    <div id="customModal" class="modal-backdrop hidden">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <div>
+            <h3>🎨 अपना सरप्राइज कार्ड सजाएँ</h3>
+            <p>नाम, संदेश और थीम चुनकर अपना खास लिंक बनाएँ</p>
+          </div>
+          <button id="closeCustomBtn" class="close-btn" aria-label="Close">✕</button>
+        </div>
+
+        <div class="field">
+          <label for="inputTo">जिसे गिफ्ट देना है उसका नाम (To)</label>
+          <input id="inputTo" type="text" maxlength="40" placeholder="उदा. प्रिया / Rahul" />
+        </div>
+
+        <div class="field">
+          <label for="inputFrom">आपका नाम (From)</label>
+          <input id="inputFrom" type="text" maxlength="40" placeholder="उदा. अमन / Neha" />
+        </div>
+
+        <div class="field">
+          <label for="inputMsg">दिल से संदेश (Message)</label>
+          <textarea id="inputMsg" rows="3" maxlength="320" placeholder="अपनी शुभकामना यहाँ लिखें..."></textarea>
+        </div>
+
+        <div class="field">
+          <label>कार्ड की थीम चुनें</label>
+          <div class="theme-grid">
+            <button type="button" data-theme="gold" class="theme-opt">✨ गोल्ड</button>
+            <button type="button" data-theme="rose" class="theme-opt">🌹 रोज़</button>
+            <button type="button" data-theme="emerald" class="theme-opt">💎 एमराल्ड</button>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="applyCustomBtn" class="cta-btn">✅ कार्ड अपडेट करें व देखें</button>
+          <div class="modal-sub-grid">
+            <button type="button" id="copyLinkBtn" class="glass-btn">🔗 लिंक कॉपी करें</button>
+            <button type="button" id="whatsappBtn" class="glass-btn">💬 WhatsApp शेयर</button>
+          </div>
+          <p id="statusNote" class="status-note"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const EXTRA_WISHES = {
+      hi: [
+        "🌟 2027 में आपका हर सपना सच हो और हर मुश्किल आसान बन जाए!",
+        "💖 आप हमेशा ऐसे ही मुस्कुराते रहें — आपकी हँसी ही सबसे बड़ा तोहफा है।",
+        "🚀 यह नया साल आपके करियर, प्यार और सेहत के लिए सबसे बेहतरीन साल साबित हो!",
+        "🌈 पुराने साल की यादें सहेज लें और 2027 में नई उम्मीदों के साथ आगे बढ़ें।",
+        "🍀 जहाँ कदम रखें, वहाँ खुशियाँ और सफलता आपके इंतज़ार में खड़ी हों!"
+      ],
+      en: [
+        "🌟 May every dream you hold turn into a bright reality in 2027!",
+        "💖 Keep smiling just the way you do — your happiness lights up every room.",
+        "🚀 Here's to your biggest year yet in health, peace, love, and success!",
+        "🌈 Treasure the memories of yesterday and step boldly into a magical 2027.",
+        "🍀 Wherever your path leads this year, may joy and good luck walk with you!"
+      ]
+    };
+
+    const COPY = {
+      hi: {
+        langLabel: "English",
+        soundOn: "Sound On",
+        soundOff: "Muted",
+        customBtn: "नाम व लिंक बदलें",
+        badge: "खास तोहफा • Special Gift for You",
+        defaultTo: "मेरे खास दोस्त",
+        defaultFrom: "आपका अपना",
+        defaultMsg: "नया साल 2027 आपकी ज़िंदगी में ढेर सारी खुशियाँ, अच्छी सेहत, नई कामयाबी और अनगिनत मुस्कुराहटें लेकर आए। हर नया दिन आपके लिए एक खूबसूरत शुरुआत बने!",
+        introTitle: (name) => `<span class="year-gradient">${esc(name)}</span> के लिए<br />एक छोटा सा सरप्राइज!`,
+        introSub: "नए साल 2027 का जादू देखने के लिए नीचे दिए गिफ्ट पर टैप करें 🎁",
+        openBtn: "सरप्राइज खोलें",
+        tapHint: "कहीं भी टैप करें तो आतिशबाज़ी चलेगी ✨",
+        toPill: (name) => `प्रिय ${name} के लिए ✨`,
+        happyHeading: "नव वर्ष की हार्दिक शुभकामनाएँ!",
+        fromPrefix: "दिल से दुआओं के साथ,",
+        boomBtn: "आतिशबाज़ी चलाएँ",
+        wishBtn: "एक और दुआ",
+        replayBtn: "दोबारा खोलें",
+        skyHint: "आसमान में कहीं भी क्लिक करें — नई आतिशबाज़ी फूटेगी ✨"
+      },
+      en: {
+        langLabel: "हिन्दी",
+        soundOn: "Sound On",
+        soundOff: "Muted",
+        customBtn: "Customize & Link",
+        badge: "A Special New Year Surprise",
+        defaultTo: "My Dear Friend",
+        defaultFrom: "With Lots of Love",
+        defaultMsg: "May 2027 bring you endless joy, radiant health, unforgettable memories, and every success your heart wishes for. Wishing you a truly magical beginning!",
+        introTitle: (name) => `A Little Surprise<br />for <span class="year-gradient">${esc(name)}</span>!`,
+        introSub: "Tap the gift box below to unwrap your 2027 surprise 🎁",
+        openBtn: "Open Surprise",
+        tapHint: "Tap anywhere in the sky to launch fireworks ✨",
+        toPill: (name) => `For Dear ${name} ✨`,
+        happyHeading: "Happy New Year!",
+        fromPrefix: "With warmest wishes,",
+        boomBtn: "More Fireworks",
+        wishBtn: "Secret Wish",
+        replayBtn: "Replay Gift",
+        skyHint: "Click anywhere on the sky to launch fireworks ✨"
+      }
+    };
+
+    const state = {
+      lang: "hi",
+      theme: "gold",
+      to: "",
+      from: "",
+      msg: "",
+      opened: false,
+      soundOn: true,
+      wishIdx: 0
+    };
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function encodePayload(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+    function decodePayload(str) {
+      const b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function loadConfig() {
+      try {
+        const hash = location.hash || "";
+        if (hash.startsWith("#d=")) {
+          const parsed = decodePayload(hash.slice(3));
+          if (parsed && typeof parsed === "object") {
+            if (parsed.to) state.to = String(parsed.to);
+            if (parsed.from) state.from = String(parsed.from);
+            if (parsed.msg) state.msg = String(parsed.msg);
+            if (parsed.lang === "hi" || parsed.lang === "en") state.lang = parsed.lang;
+            if (["gold", "rose", "emerald"].includes(parsed.theme)) state.theme = parsed.theme;
+          }
+          return;
+        }
+        const q = new URLSearchParams(location.search);
+        if (q.get("to")) state.to = q.get("to");
+        if (q.get("from")) state.from = q.get("from");
+        if (q.get("msg")) state.msg = q.get("msg");
+        if (q.get("lang") === "en" || q.get("lang") === "hi") state.lang = q.get("lang");
+        if (["gold", "rose", "emerald"].includes(q.get("theme"))) state.theme = q.get("theme");
+      } catch (e) {}
+    }
+
+    function buildShareUrl() {
+      const clean = {};
+      if (state.to) clean.to = state.to;
+      if (state.from) clean.from = state.from;
+      if (state.msg) clean.msg = state.msg;
+      if (state.lang !== "hi") clean.lang = state.lang;
+      if (state.theme !== "gold") clean.theme = state.theme;
+      const base = location.href.split("#")[0].split("?")[0];
+      return Object.keys(clean).length ? `${base}#d=${encodePayload(clean)}` : base;
+    }
+
+    const stage = document.getElementById("stage");
+    const giftScene = document.getElementById("giftScene");
+    const cardScene = document.getElementById("cardScene");
+    const giftBox = document.getElementById("giftBox");
+    const openBtn = document.getElementById("openBtn");
+    const boomBtn = document.getElementById("boomBtn");
+    const wishBtn = document.getElementById("wishBtn");
+    const replayBtn = document.getElementById("replayBtn");
+    const wishBox = document.getElementById("wishBox");
+    const langToggle = document.getElementById("langToggle");
+    const soundToggle = document.getElementById("soundToggle");
+    const customModal = document.getElementById("customModal");
+    const openCustomBtn = document.getElementById("openCustomBtn");
+    const closeCustomBtn = document.getElementById("closeCustomBtn");
+    const inputTo = document.getElementById("inputTo");
+    const inputFrom = document.getElementById("inputFrom");
+    const inputMsg = document.getElementById("inputMsg");
+    const applyCustomBtn = document.getElementById("applyCustomBtn");
+    const copyLinkBtn = document.getElementById("copyLinkBtn");
+    const whatsappBtn = document.getElementById("whatsappBtn");
+    const statusNote = document.getElementById("statusNote");
+
+    function applyUI() {
+      const c = COPY[state.lang];
+      stage.className = `stage-${state.theme}`;
+      const toVal = state.to.trim() || c.defaultTo;
+      const fromVal = state.from.trim() || c.defaultFrom;
+      const msgVal = state.msg.trim() || c.defaultMsg;
+
+      document.getElementById("langLabel").textContent = c.langLabel;
+      document.getElementById("soundIcon").textContent = state.soundOn ? "🔊" : "🔇";
+      document.getElementById("soundLabel").textContent = state.soundOn ? c.soundOn : c.soundOff;
+      document.getElementById("customBtnText").textContent = c.customBtn;
+      document.getElementById("badgeText").textContent = c.badge;
+      document.getElementById("introTitle").innerHTML = c.introTitle(toVal);
+      document.getElementById("introSub").textContent = c.introSub;
+      document.getElementById("openBtnText").textContent = c.openBtn;
+      document.getElementById("tapHint").textContent = c.tapHint;
+      document.getElementById("toPill").textContent = c.toPill(toVal);
+      document.getElementById("happyHeading").textContent = c.happyHeading;
+      document.getElementById("cardMessage").textContent = msgVal;
+      document.getElementById("fromPrefix").textContent = c.fromPrefix;
+      document.getElementById("cardFrom").textContent = fromVal;
+      document.getElementById("boomBtnText").textContent = c.boomBtn;
+      document.getElementById("wishBtnText").textContent = c.wishBtn;
+      document.getElementById("replayBtnText").textContent = c.replayBtn;
+      document.getElementById("skyHint").textContent = c.skyHint;
+
+      document.querySelectorAll(".theme-opt").forEach((btn) => {
+        const active = btn.dataset.theme === state.theme;
+        btn.style.borderColor = active ? "#ffd166" : "rgba(255,255,255,0.16)";
+        btn.style.background = active ? "rgba(255,209,102,0.24)" : "rgba(255,255,255,0.06)";
+      });
+    }
+
+    // Web Audio chimes
+    let audioCtx = null;
+    function ensureAudio() {
+      if (!state.soundOn) return null;
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playChime() {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+      const now = ctx.currentTime;
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = i % 2 === 0 ? "triangle" : "sine";
+        osc.frequency.setValueAtTime(freq, now + i * 0.085);
+        gain.gain.setValueAtTime(0.0001, now + i * 0.085);
+        gain.gain.exponentialRampToValueAtTime(0.11, now + i * 0.085 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.085 + 0.65);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.085);
+        osc.stop(now + i * 0.085 + 0.7);
+      });
+    }
+
+    function playPop() {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(220 + Math.random() * 140, now);
+      osc.frequency.exponentialRampToValueAtTime(60, now + 0.14);
+      gain.gain.setValueAtTime(0.055, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.16);
+    }
+
+    // Fireworks & Stars Canvas
+    const canvas = document.getElementById("fxCanvas");
+    const ctx = canvas.getContext("2d");
+    let W = 0, H = 0;
+    const stars = [];
+    const particles = [];
+    const confetti = [];
+    const PALETTE = {
+      gold: ["#ffd166", "#ff9f1c", "#fff3b0", "#ff6b6b", "#a8dadc", "#f72585"],
+      rose: ["#ffb3c6", "#ff758f", "#ffe5ec", "#ffd166", "#c77dff", "#ffffff"],
+      emerald: ["#72efdd", "#ffd166", "#80ed99", "#a0c4ff", "#ffe8a3", "#ffffff"]
+    };
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      stars.length = 0;
+      const count = Math.min(110, Math.floor((W * H) / 11000));
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 1.8 + 0.5,
+          a: Math.random(),
+          da: (Math.random() * 0.018 + 0.006) * (Math.random() > 0.5 ? 1 : -1)
+        });
+      }
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function spawnFirework(x, y, power = 1) {
+      const colors = PALETTE[state.theme] || PALETTE.gold;
+      const count = Math.floor((38 + Math.random() * 24) * power);
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+        const speed = (1.6 + Math.random() * 4.4) * power;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.012 + Math.random() * 0.012,
+          r: 1.8 + Math.random() * 2.2,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+      playPop();
+    }
+
+    function spawnConfetti(count = 75) {
+      const colors = PALETTE[state.theme] || PALETTE.gold;
+      for (let i = 0; i < count; i++) {
+        confetti.push({
+          x: W / 2 + (Math.random() - 0.5) * 140,
+          y: H * 0.45,
+          vx: (Math.random() - 0.5) * 11,
+          vy: -6 - Math.random() * 10,
+          size: 5 + Math.random() * 6,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.25,
+          life: 1,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    let autoTimer = 0;
+    function tick() {
+      ctx.clearRect(0, 0, W, H);
+      for (const s of stars) {
+        s.a += s.da;
+        if (s.a > 1 || s.a < 0.2) s.da *= -1;
+        ctx.fillStyle = `rgba(255, 250, 230, ${s.a.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (state.opened) {
+        autoTimer++;
+        if (autoTimer > 95) {
+          autoTimer = 0;
+          spawnFirework(W * (0.15 + Math.random() * 0.7), H * (0.14 + Math.random() * 0.4), 0.9);
+        }
+      }
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045;
+        p.vx *= 0.985;
+        p.life -= p.decay;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += 0.22;
+        c.vx *= 0.99;
+        c.rot += c.vrot;
+        c.life -= 0.0045;
+        if (c.life <= 0 || c.y > H + 30) { confetti.splice(i, 1); continue; }
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        ctx.globalAlpha = Math.min(1, c.life * 1.4);
+        ctx.fillStyle = c.color;
+        ctx.fillRect(-c.size / 2, -c.size / 4, c.size, c.size / 2);
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    stage.addEventListener("click", (e) => {
+      if (e.target.closest("button") || e.target.closest("#giftBox") || e.target.closest(".modal-panel")) return;
+      spawnFirework(e.clientX, e.clientY, 1.05);
+    });
+
+    let opening = false;
+    function openSurprise() {
+      if (opening || state.opened) return;
+      opening = true;
+      giftBox.classList.add("opening");
+      playChime();
+      spawnConfetti(90);
+      spawnFirework(W * 0.5, H * 0.35, 1.35);
+      setTimeout(() => spawnFirework(W * 0.25, H * 0.28, 1.1), 260);
+      setTimeout(() => spawnFirework(W * 0.75, H * 0.28, 1.1), 460);
+      setTimeout(() => {
+        giftScene.classList.add("hidden-scene");
+        cardScene.classList.add("visible");
+        state.opened = true;
+        opening = false;
+      }, 540);
+    }
+
+    function replaySurprise() {
+      state.opened = false;
+      wishBox.classList.add("hidden");
+      cardScene.classList.remove("visible");
+      giftBox.classList.remove("opening");
+      giftScene.classList.remove("hidden-scene");
+      autoTimer = 0;
+    }
+
+    giftBox.addEventListener("click", openSurprise);
+    giftBox.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSurprise(); } });
+    openBtn.addEventListener("click", openSurprise);
+    replayBtn.addEventListener("click", replaySurprise);
+
+    boomBtn.addEventListener("click", () => {
+      playChime();
+      spawnConfetti(60);
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => {
+          spawnFirework(W * (0.18 + Math.random() * 0.64), H * (0.16 + Math.random() * 0.38), 1.2);
+        }, i * 190);
+      }
+    });
+
+    wishBtn.addEventListener("click", () => {
+      const list = EXTRA_WISHES[state.lang];
+      wishBox.textContent = list[state.wishIdx % list.length];
+      wishBox.classList.remove("hidden");
+      state.wishIdx++;
+      spawnFirework(W * (0.25 + Math.random() * 0.5), H * 0.28, 0.95);
+    });
+
+    langToggle.addEventListener("click", () => {
+      state.lang = state.lang === "hi" ? "en" : "hi";
+      if (!wishBox.classList.contains("hidden")) {
+        const list = EXTRA_WISHES[state.lang];
+        wishBox.textContent = list[(state.wishIdx - 1 + list.length) % list.length];
+      }
+      applyUI();
+    });
+
+    soundToggle.addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      applyUI();
+    });
+
+    // Modal
+    function openModal() {
+      inputTo.value = state.to;
+      inputFrom.value = state.from;
+      inputMsg.value = state.msg;
+      statusNote.textContent = "";
+      customModal.classList.remove("hidden");
+    }
+    function closeModal() { customModal.classList.add("hidden"); }
+
+    openCustomBtn.addEventListener("click", openModal);
+    closeCustomBtn.addEventListener("click", closeModal);
+    customModal.addEventListener("click", (e) => { if (e.target === customModal) closeModal(); });
+
+    document.querySelectorAll(".theme-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.theme = btn.dataset.theme;
+        applyUI();
+      });
+    });
+
+    function syncInputs() {
+      state.to = inputTo.value.trim();
+      state.from = inputFrom.value.trim();
+      state.msg = inputMsg.value.trim();
+    }
+
+    applyCustomBtn.addEventListener("click", () => {
+      syncInputs();
+      applyUI();
+      try { history.replaceState(null, "", buildShareUrl()); } catch (e) {}
+      closeModal();
+      replaySurprise();
+    });
+
+    copyLinkBtn.addEventListener("click", async () => {
+      syncInputs();
+      applyUI();
+      const url = buildShareUrl();
+      try {
+        await navigator.clipboard.writeText(url);
+        statusNote.textContent = "✅ पर्सनलाइज़्ड लिंक कॉपी हो गया! कहीं भी भेजें 🎉";
+      } catch (e) {
+        statusNote.textContent = url;
+      }
+    });
+
+    whatsappBtn.addEventListener("click", () => {
+      syncInputs();
+      applyUI();
+      const url = buildShareUrl();
+      const who = state.to ? `${state.to}, ` : "";
+      const text = `${who}आपके लिए नए साल 2027 का एक खास सरप्राइज है! 🎁✨ इस लिंक पर क्लिक करके खोलें:\n${url}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    });
+
+    loadConfig();
+    applyUI();
+  </script>
+</body>
+</html>
